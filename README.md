@@ -46,7 +46,7 @@ npm run dev                 # http://localhost:5173 (proxies /api to :5000)
 |---|---|---|
 | server | `npm run dev` | Start API with nodemon |
 | server | `npm start` | Start API |
-| server | `npm test` | Jest + Supertest against an in-memory MongoDB |
+| server | `npm test` | Vitest + Supertest against an in-memory MongoDB |
 | client | `npm run dev` | Vite dev server |
 | client | `npm run build` | Production build to `client/dist` |
 
@@ -87,7 +87,7 @@ server/
   src/middleware/      auth, validation, 404, error handler
   src/validators/      express-validator rules
   src/utils/           ApiError, asyncHandler, token, regex escaping
-  tests/               Jest + Supertest suites
+  tests/               Vitest + Supertest suites
 client/src/
   services/api.js      single Axios instance (token + 401 handling)
   context/             AuthContext
