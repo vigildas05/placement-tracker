@@ -1,5 +1,7 @@
 # placement-tracker
-![alt text](image.png)
+
+> How this project was planned and built with CodeZero, step by step with screenshots:
+> [docs/HOW_I_BUILT_THIS_WITH_CODEZERO.md](docs/HOW_I_BUILT_THIS_WITH_CODEZERO.md)
 
 Track internship and placement applications in one place instead of spreadsheets and scattered emails.
 MERN monorepo: an Express + Mongoose REST API (`/server`) and a React + Vite client (`/client`).
