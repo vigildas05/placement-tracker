@@ -110,3 +110,24 @@ client/src/
 - **Token in localStorage.** Simple, but readable by injected scripts; httpOnly cookies plus refresh
   tokens would be the hardening step.
 - **Out of scope:** pagination, refresh tokens, password reset, rate limiting.
+
+## Known limitations / Security
+
+- **Production dependencies audit clean.** `npm audit --omit=dev` reports 0 vulnerabilities for both
+  `server` and `client`. The full client audit is also 0.
+- **Remaining findings are dev-only** (server `npm audit`: 2 critical, 3 moderate):
+
+  | Package | Severity | Comes from | Used for |
+  |---|---|---|---|
+  | `tinypool` | critical | Vitest | running test files in worker processes |
+  | `@vitest/mocker` | moderate | Vitest | module mocking in tests |
+  | `minimatch` | moderate | nodemon | file watching for `npm run dev` |
+
+  They don't ship: all three come in through `devDependencies`, so they are not installed by
+  `npm install --omit=dev` / `npm ci --omit=dev`, never loaded by `server.js`, and not bundled into
+  `client/dist`. They only run on a developer machine during `npm test` or `npm run dev`. As of December 2026,
+  npm's only suggested fix for the Vitest findings is a downgrade, and `@vitest/mocker` is flagged up to
+  4.1.11, so upgrading to Vitest 4 would not clear them either.
+- **Why Vitest instead of Jest:** the server uses Mongoose 9 to pick up the MongoDB driver fix for
+  CVE-2026-126837 (SRV records could redirect `mongodb+srv://` connections). The new driver fails to
+  connect inside Jest's VM sandbox, so the same test files now run under Vitest.
